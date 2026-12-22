@@ -3,4 +3,4 @@ src-git luci https://git.openwrt.org/project/luci.git^75a306df84a020c57a631ef5b4
 src-git routing https://git.openwrt.org/feed/routing.git^48c808034414a2112cf9d5261a20a320e8d0d170
 src-git telephony https://git.openwrt.org/feed/telephony.git^2618106d5846a4a542fdf5809f0d3ed228ce439b
 src-git video https://github.com/openwrt/video.git^094bf58da6682f895255a35a84349a79dab4bf95
-src-git fanchmwrt https://github.com/fanchmwrt/fanchmwrt-packages.git
+src-git fanchmwrt https://github.com/fanchmwrt/fanchmwrt-packages.git^59c6b967e611a8c8562f3fd17eaa6aec9977f071
