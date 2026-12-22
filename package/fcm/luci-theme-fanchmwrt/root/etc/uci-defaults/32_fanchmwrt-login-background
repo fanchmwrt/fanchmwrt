@@ -1,0 +1,38 @@
+#!/bin/sh
+
+dir=/fwx_data/fanchmwrt/wallpapers
+for path in /fwx_data /fwx_data/fanchmwrt "$dir"; do
+	[ ! -L "$path" ] || exit 1
+	[ -d "$path" ] || mkdir "$path" || exit 1
+done
+
+# Migrate only the configured login background. Leave unrelated files alone.
+old="$(uci -q get fanchmwrt.login.wallpaper)" || exit 0
+case "$old" in
+	''|*[!a-z0-9.]*) exit 0 ;;
+esac
+echo "$old" | grep -Eq '^wallpaper[0-9]+\.(jpg|jpeg|png|webp|avif)$' || exit 0
+src="/etc/fanchmwrt/wallpapers/$old"
+[ ! -L /etc/fanchmwrt ] && [ ! -L /etc/fanchmwrt/wallpapers ] || exit 1
+[ -f "$src" ] && [ ! -L "$src" ] || exit 0
+name="login_bg_${old#wallpaper}"
+dst="$dir/$name"
+[ ! -L "$dst" ] || exit 1
+
+# Keep the original until the destination and UCI reference are both valid.
+if [ ! -e "$dst" ] && ! ln "$src" "$dst" 2>/dev/null; then
+	free="$(df -Pk "$dir" | awk 'END { print $4 }')"
+	size="$(wc -c < "$src")"
+	[ "$free" -ge "$(( (size + 1023) / 1024 + 1024 ))" ] || exit 1
+	tmp="$(mktemp "$dir/.login_bg.XXXXXX")" || exit 1
+	cp "$src" "$tmp" && mv "$tmp" "$dst" || { rm -f "$tmp"; exit 1; }
+fi
+[ -f "$dst" ] || exit 1
+before="$(sha256sum "$src")" || exit 1
+after="$(sha256sum "$dst")" || exit 1
+[ "${before%% *}" = "${after%% *}" ] || exit 1
+[ "$(uci -q get fanchmwrt.login.wallpaper)" = "$old" ] || exit 1
+uci set "fanchmwrt.login.wallpaper=$name" && uci commit fanchmwrt || exit 1
+[ "$(uci -q get fanchmwrt.login.wallpaper)" = "$name" ] || exit 1
+rm -f "$src"
+exit 0

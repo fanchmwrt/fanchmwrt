@@ -952,6 +952,39 @@ define Device/cmcc_rax3000m
 endef
 TARGET_DEVICES += cmcc_rax3000m
 
+define Device/cmcc_rax3000m-stock
+  DEVICE_VENDOR := CMCC
+  DEVICE_MODEL := RAX3000M NAND (stock layout)
+  DEVICE_DTS := mt7981b-cmcc-rax3000m-stock
+  DEVICE_DTS_DIR := ../dts
+  SUPPORTED_DEVICES := cmcc,rax3000m-stock
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware kmod-usb3
+  FILESYSTEMS := squashfs
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 116736k
+  KERNEL_IN_UBI := 1
+  IMAGES := sysupgrade.bin factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += cmcc_rax3000m-stock
+
+define Device/cmcc_rax3000m-emmc-stock
+  DEVICE_VENDOR := CMCC
+  DEVICE_MODEL := RAX3000M eMMC (stock layout)
+  DEVICE_DTS := mt7981b-cmcc-rax3000m-emmc-stock
+  DEVICE_DTS_DIR := ../dts
+  SUPPORTED_DEVICES := cmcc,rax3000m-emmc-stock
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware kmod-usb3 \
+	e2fsprogs f2fsck mkf2fs
+  FILESYSTEMS := squashfs
+  IMAGES := sysupgrade.bin
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += cmcc_rax3000m-emmc-stock
+
 define Device/comfast_cf-e393ax
   DEVICE_VENDOR := COMFAST
   DEVICE_MODEL := CF-E393AX
@@ -1855,6 +1888,26 @@ define Device/h3c_magic-nx30-pro
 endef
 TARGET_DEVICES += h3c_magic-nx30-pro
 
+
+define Device/h3c_magic-nx30-pro-stock
+  DEVICE_VENDOR := H3C
+  DEVICE_MODEL := Magic NX30 Pro (stock layout)
+  DEVICE_DTS := mt7981b-h3c-magic-nx30-pro-stock
+  DEVICE_DTS_DIR := ../dts
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 65536k
+  KERNEL_IN_UBI := 1
+  IMAGES += factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware
+endef
+
+TARGET_DEVICES += h3c_magic-nx30-pro-stock
+
+
 define Device/hiveton_h5000m
   DEVICE_VENDOR := Hiveton
   DEVICE_MODEL := H5000M
@@ -2071,6 +2124,24 @@ define Device/jcg_q30-pro
 endef
 TARGET_DEVICES += jcg_q30-pro
 
+define Device/jcg_q30-pro-stock
+  DEVICE_VENDOR := JCG
+  DEVICE_MODEL := Q30 Pro (stock layout)
+  DEVICE_DTS := mt7981b-jcg-q30-pro-stock
+  DEVICE_DTS_DIR := ../dts
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 114816k
+  KERNEL_IN_UBI := 1
+  IMAGES += factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware
+endef
+
+TARGET_DEVICES += jcg_q30-pro-stock
+
 define Device/jdcloud_re-cp-03
   DEVICE_VENDOR := JDCloud
   DEVICE_MODEL := RE-CP-03
@@ -2096,6 +2167,20 @@ define Device/jdcloud_re-cp-03
   ARTIFACT/bl31-uboot.fip := mt7986-bl31-uboot jdcloud_re-cp-03
 endef
 TARGET_DEVICES += jdcloud_re-cp-03
+
+define Device/jdcloud_re-cp-03-stock
+  DEVICE_VENDOR := JDCloud
+  DEVICE_MODEL := RE-CP-03 (stock layout)
+  DEVICE_DTS := mt7986a-jdcloud-re-cp-03-stock
+  DEVICE_DTS_DIR := ../dts
+  SUPPORTED_DEVICES := jdcloud,re-cp-03-stock
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7986-firmware mt7986-wo-firmware \
+	e2fsprogs f2fsck mkf2fs
+  FILESYSTEMS := squashfs
+  IMAGES := sysupgrade.bin
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += jdcloud_re-cp-03-stock
 
 define Device/jiorouter_ax6000-jidu6101
   DEVICE_VENDOR := JioRouter
@@ -2631,6 +2716,25 @@ define Device/netcore_n60-pro
 endef
 TARGET_DEVICES += netcore_n60-pro
 
+define Device/netcore_n60-pro-stock
+  DEVICE_VENDOR := Netcore
+  DEVICE_MODEL := N60 Pro (stock layout)
+  DEVICE_DTS := mt7986a-netcore-n60-pro-stock
+  DEVICE_DTS_DIR := ../dts
+  SUPPORTED_DEVICES := netcore,n60-pro-stock
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7986-firmware mt7986-wo-firmware kmod-usb3
+  FILESYSTEMS := squashfs
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 117248k
+  KERNEL_IN_UBI := 1
+  IMAGES := sysupgrade.bin factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += netcore_n60-pro-stock
+
 define Device/netcraze_nap-630
   DEVICE_VENDOR := Netcraze
   DEVICE_MODEL := NAP-630
@@ -2793,6 +2897,27 @@ define Device/netis_nx30v2
   ARTIFACT/spim-nand-bl31-uboot.fip	:= mt7981-bl31-uboot netis_nx30v2
 endef
 TARGET_DEVICES += netis_nx30v2
+
+define Device/netis_nx30v2-stock
+  DEVICE_VENDOR := Netcore
+  DEVICE_MODEL := N30 Pro (stock layout)
+  DEVICE_ALT0_VENDOR := netis
+  DEVICE_ALT0_MODEL := NX30 V2 (stock layout)
+  DEVICE_DTS := mt7981b-netis-nx30v2-stock
+  DEVICE_DTS_DIR := ../dts
+  SUPPORTED_DEVICES := netis,nx30v2-stock
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware
+  FILESYSTEMS := squashfs
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 117248k
+  KERNEL_IN_UBI := 1
+  IMAGES := sysupgrade.bin factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += netis_nx30v2-stock
 
 define Device/netis_nx31
   DEVICE_VENDOR := netis
@@ -2990,6 +3115,44 @@ define Device/qihoo_360t7
   ARTIFACT/preloader.bin  := mt7981-bl2 spim-nand-ddr3-1866
 endef
 TARGET_DEVICES += qihoo_360t7
+
+define Device/qihoo_360t7-stock
+  DEVICE_VENDOR := Qihoo
+  DEVICE_MODEL := 360T7 (stock layout, 36 MiB UBI)
+  DEVICE_DTS := mt7981b-qihoo-360t7-stock
+  DEVICE_DTS_DIR := ../dts
+  SUPPORTED_DEVICES := qihoo,360t7-stock
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware
+  FILESYSTEMS := squashfs
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 36864k
+  KERNEL_IN_UBI := 1
+  IMAGES := sysupgrade.bin factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += qihoo_360t7-stock
+
+define Device/qihoo_360t7-108m-stock
+  DEVICE_VENDOR := Qihoo
+  DEVICE_MODEL := 360T7 (stock layout, 108 MiB UBI)
+  DEVICE_DTS := mt7981b-qihoo-360t7-108m-stock
+  DEVICE_DTS_DIR := ../dts
+  SUPPORTED_DEVICES := qihoo,360t7-108m-stock
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware
+  FILESYSTEMS := squashfs
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 110592k
+  KERNEL_IN_UBI := 1
+  IMAGES := sysupgrade.bin factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += qihoo_360t7-108m-stock
 
 define Device/qihoo_360t7-ubi
   DEVICE_MODEL := 360T7 (UBI)

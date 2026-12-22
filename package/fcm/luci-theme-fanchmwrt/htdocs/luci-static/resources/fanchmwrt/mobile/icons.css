@@ -1,0 +1,51 @@
+.fanchmwrt-app-icon {
+	display: block;
+	position: relative;
+	container-type: inline-size;
+	flex: none;
+	width: 46px;
+	height: 46px;
+	overflow: hidden;
+	border-radius: 24%;
+	background: var(--icon-color, transparent);
+	box-shadow: 0 2px 6px #0f172a14;
+	pointer-events: none;
+}
+.fanchmwrt-app-icon > img, .fanchmwrt-app-icon > i {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+}
+.fanchmwrt-app-icon > img {
+	display: block;
+	width: 54%;
+	height: 54%;
+	object-fit: contain;
+}
+.fanchmwrt-app-icon > img.uploaded { width: 100%; height: 100%; object-fit: cover; }
+.fanchmwrt-app-icon > img.shield { width: 70%; height: 70%; }
+.fanchmwrt-app-icon > i {
+	display: grid;
+	place-items: center;
+	font: 900 12px/1 "Segoe UI", sans-serif;
+	font-size: min(32cqw, calc(102cqw / var(--letters)));
+	letter-spacing: -0.025em;
+	color: white;
+	white-space: nowrap;
+}
+.fanchmwrt-app-icon > img.shield + i { color: var(--icon-color); font-size: 20cqw; }
+.fanchmwrt-app-icon.is-initial > i { font-weight: 700; font-size: 42cqw; }
+
+/* Generic letter tiles for file viewers and identified network traffic. */
+.letter-tile {
+	width: 46px;
+	height: 46px;
+	border-radius: 11px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	font-weight: 600;
+	font-size: 22px;
+	filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}

@@ -1,0 +1,174 @@
+{#
+ Copyright 2008 Steven Barth <steven@midlink.org>
+ Copyright 2012 David Menting <david@nut-bolt.nl>
+ Copyright 2008-2022 Jo-Philipp Wich <jo@mein.io>
+ Licensed to the public under the Apache License 2.0.
+-#}
+
+{%
+        import { getuid, getspnam } from 'luci.core';
+        const boardinfo = ubus.call('system', 'board');
+        const page_path = join('/', ctx.path ?? ctx.request_path ?? []);
+        const mobile_host = !blank_page && page_path == 'admin/fanchmwrt_mobile';
+        const obj={};
+        obj.config="fwx";
+        obj.section="global";
+        obj.option="theme_mode";
+        let theme_mode;
+        if (!mobile_host) {
+            try { theme_mode = ubus.call('uci', 'get', obj); }
+            catch (e) { theme_mode = null; }
+        }
+        http.prepare_content('text/html; charset=UTF-8');
+-%}
+
+<!DOCTYPE html>
+<html lang="{{ dispatcher.lang }}" data-darkmode="{{ theme_mode && theme_mode.value == 1 ? 'true' : 'false' }}">
+	<head>
+		<meta charset="utf-8">
+		<title>FanchmWrt</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		{% if (mobile_host): %}
+		<link rel="stylesheet" href="{{ resource }}/fanchmwrt/mobile/page/cascade.css">
+		<link rel="stylesheet" href="{{ resource }}/fanchmwrt/mobile/style.css">
+		{% else %}
+		{% if (!blank_page): %}
+		<script>
+		// Set the sidebar width before the first paint, independently of mobile routing.
+		try {
+			const width = window.localStorage.getItem('fanchmwrt-sidebar');
+			if (width === 'compact' || width === 'expanded') document.documentElement.dataset.sidebar = width;
+		} catch (_) {}
+		</script>
+		{% endif %}
+		<link id="fw-theme-css" rel="stylesheet" href="{{ media }}/cascade.css">
+		<link id="fw-compact-css" rel="stylesheet" media="screen and (width < 768px)" href="{{ media }}/mobile.css" />
+		{% endif %}
+		{% if (!blank_page): %}
+		<script data-admin="{{ dispatcher.build_url('admin') }}" data-home="{{ dispatcher.build_url('admin/fanchmwrt_mobile') }}"
+			data-host="{{ mobile_host ? '1' : '0' }}" data-dashboard="{{ page_path == 'admin/fwx_dashboard' ? '1' : '0' }}"
+			data-enter="{{ (http.getenv('REQUEST_METHOD') == 'GET' || http.formvalue('luci_username')) ? '1' : '0' }}" data-static="{{ resource }}/fanchmwrt/mobile/page/">
+		(function(cfg) {
+			const host = cfg.host === '1';
+			const frame = window.frameElement?.classList.contains('fm-plugin-frame');
+			const root = document.documentElement;
+			const narrow = matchMedia('(width < 768px)');
+			const admin = new URL(cfg.admin, location.href).pathname.replace(/\/$/, '');
+			const home = new URL(cfg.home, location.href).pathname;
+			if (frame && host) { window.parent.location.replace(home); return; }
+			if (window.top === window.self) {
+				function route() {
+					if (host && !narrow.matches) {
+						const frame = document.querySelector('.fm-plugin-frame');
+						let url = admin;
+						try {
+							const page = frame?.contentWindow.location;
+							if (page?.pathname.startsWith(admin + '/') && page.pathname !== home) url = page.href;
+						} catch (_) {}
+						location.replace(url);
+						return;
+					}
+					if (host || !narrow.matches || cfg.enter !== '1' || new URLSearchParams(location.search).has('fanchmwrt_classic')) return;
+					const path = location.pathname.replace(/\/$/, '');
+					if (path === home || path === admin + '/logout') return;
+					// Use the requested URL, not the resolved firstchild route of /admin.
+					const detail = path.startsWith(admin + '/');
+					// Leave the original view before its scripts and polling start.
+					window.stop();
+					location.replace(home + (detail ? '#' + encodeURIComponent(location.pathname + location.search + location.hash) : ''));
+				}
+				narrow.addEventListener('change', route);
+				route();
+			}
+			if (!frame && !host) return;
+			const dark = matchMedia('(prefers-color-scheme: dark)');
+			function apply() { root.dataset.darkmode = String(dark.matches); }
+			dark.addEventListener('change', apply);
+			apply();
+			document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1, viewport-fit=cover';
+			if (frame) {
+				root.classList.add('in-frame');
+				root.classList.toggle('fm-dashboard', cfg.dashboard === '1');
+				document.getElementById('fw-theme-css').disabled = true;
+				document.getElementById('fw-compact-css').disabled = true;
+				for (const file of ['cascade','mobile',cfg.dashboard === '1' ? 'fwx-dashboard' : 'luci','frame']) {
+					const link = document.createElement('link');
+					link.rel = 'stylesheet';
+					link.href = cfg.static + file + '.css';
+					document.head.append(link);
+				}
+			}
+		})(document.currentScript.dataset);
+		</script>
+		{% endif %}
+		<link rel="icon" href="{{ media }}/logo_48.png" sizes="48x48">
+		<link rel="icon" href="{{ media }}/logo.svg" sizes="any">
+		{% if (node?.css): %}
+		<link rel="stylesheet" href="{{ resource }}/{{ node.css }}">
+		{% endif %}
+		{% if (css): %}
+		<style title="text/css">{{ css }}</style>
+		{% endif %}
+		<script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
+		<script src="{{ resource }}/cbi.js"></script>
+	</head>
+
+	<body class="{{ !blank_page ? 'theme_layout' : '' }} lang_{{ dispatcher.lang }} {{ entityencode(striptags(node?.title ?? ''), true) }}" data-page="{{ entityencode(join('-', ctx.request_path), true) }}">
+		{% if (!blank_page && !mobile_host): %}
+		<header style="display:none">
+			<a class="brand" href="/">{{ striptags(boardinfo.hostname ?? '?') }}</a>
+			<div id="indicators" class="pull-right"></div>
+		</header>
+
+		<div class="main-layout">
+			<nav class="sidebar-nav" id="theme-sidebar" aria-label="{{ _('Main menu') }}">
+				{%
+					const hostname = boardinfo.hostname || 'FanchmWrt';
+					const version = boardinfo.release?.version || '';
+				%}
+				<a class="sidebar_brand" href="{{ dispatcher.build_url('admin/fwx_dashboard') }}"
+					aria-label="{{ entityencode(hostname, true) }}" title="{{ entityencode(version ? hostname + ' · ' + version : hostname, true) }}">
+					<svg class="sidebar-avatar" aria-hidden="true" viewBox="5 5 38 38" fill="currentColor" stroke-linecap="round">
+						<path d="M14 26V12m20 14V12" stroke="currentColor" stroke-width="4"/>
+						<rect x="8" y="24" width="32" height="14" rx="4"/>
+						<circle cx="15" cy="31" r="2" fill="#6ff4c3"/>
+						<path d="M24 31h3m5 0h1" stroke="#fff" stroke-width="2"/>
+					</svg>
+					<span class="sidebar-identity">
+						<strong>{{ entityencode(hostname) }}</strong>
+						{% if (version): %}<small>{{ entityencode(version) }}</small>{% endif %}
+					</span>
+				</a>
+				<ul class="nav" id="topmenu" style="display:none"></ul>
+			</nav>
+			
+			<div class="content_panel">
+			<div id="maincontent" class="container">
+			{% if (getuid() == 0 && getspnam('root')?.pwdp === ''): %}
+				<div class="alert-message warning">
+					{{ _('No password set, please set login password first') }}
+					{% if (dispatcher.lookup("admin/system/admin")): %}
+					  <a href="{{ dispatcher.build_url("admin/system/admin") }}">{{ _('Go to password configuration') }}</a>
+					{% endif %}
+				</div>
+			{% endif %}
+
+			{% if (boardinfo.rootfs_type == "initramfs"): %}
+				<div class="alert-message warning">
+					<h4>{{ _('System running in recovery (initramfs) mode.') }}</h4>
+					<p>{{ _('No changes to settings will be stored and are lost after rebooting. This mode should only be used to install a firmware upgrade') }}</p>
+					{% if (dispatcher.lookup("admin/system/flash")): %}
+					  <div class="right"><a class="btn" href="{{ dispatcher.build_url("admin/system/flash") }}">{{ _('Go to firmware upgrade...') }}</a></div>
+					{% endif %}
+				</div>
+			{% endif %}
+
+			<noscript>
+				<div class="alert-message warning">
+					<h4>{{ _('JavaScript required!') }}</h4>
+					<p>{{ _('You must enable JavaScript in your browser or LuCI will not work properly.') }}</p>
+				</div>
+			</noscript>
+
+			<div id="tabmenu" style="display:none"></div>
+		{% endif %}

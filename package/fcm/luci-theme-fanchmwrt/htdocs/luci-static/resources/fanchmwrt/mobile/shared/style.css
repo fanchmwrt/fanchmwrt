@@ -1,0 +1,54 @@
+.fm-pagehead,.fm-detail-head { display:flex; align-items:center; justify-content:center; position:relative; min-height:42px; padding:0 44px; margin:0 0 12px; }
+.fm-pagehead strong,.fm-detail-head strong { font-size:18px; line-height:1.35; font-weight:650; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+.fm-shell :is(.fm-reload,.fm-dismiss) { position:absolute; right:0; width:40px; height:40px; color:var(--down); display:grid; place-items:center; border-radius:50%; }
+.fm-shell button:disabled { opacity:.5; cursor:default; }
+.fm-segments { display:flex; gap:3px; border-radius:14px; padding:4px; background:var(--edge); overflow-x:auto; scrollbar-width:none; }
+.fm-segments::-webkit-scrollbar { display:none; }
+.fm-shell button.fm-segment { flex:1 0 auto; border-radius:10px; padding:8px 9px; font-size:13px; line-height:20px; color:var(--muted); text-align:center; white-space:nowrap; }
+.fm-shell button.fm-segment[aria-pressed=true] { background:var(--card); color:var(--down); font-weight:650; box-shadow:0 2px 6px #142f5e12; }
+.fm-caption { color:var(--muted); font-size:13px; font-weight:550; margin:16px 3px 0; white-space:pre-wrap; }
+.fm-subrange { margin-top:14px; }
+.fm-subrange .fm-segments { width:fit-content; max-width:100%; background:transparent; padding:0; gap:5px; }
+.fm-subrange button.fm-segment { padding:6px 13px; }
+.fm-shell .fm-subrange button[aria-pressed=true] { background:var(--soft); box-shadow:none; }
+.fm-shell .fm-feedback:not(:empty) { color:var(--muted); text-align:center; font-size:13px; padding:16px 0 4px; }
+.fm-filter { display:flex; gap:10px; align-items:center; margin-top:12px; }
+.fm-shell input.fm-field, .fm-shell select.fm-select { font:inherit; border:1px solid var(--edge); color:var(--text); background:var(--bg); border-radius:11px; margin:0; padding:8px 10px; height:40px; max-width:100%; box-shadow:none; }
+.fm-shell input.fm-field { flex:1; font-size:16px; width:0; }
+.fm-shell button.fm-link,.fm-shell button.fm-more { color:var(--down); font-weight:550; font-size:14px; min-height:38px; }
+.fm-shell button.fm-more { display:block; margin:10px auto; padding:6px 18px; background:var(--soft); border-radius:12px; }
+.fm-entity { display:flex; align-items:center; gap:10px; }
+.fm-entity .fm-symbol { flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:13px; color:var(--down); background:var(--soft); }
+.fm-identity-text { display:grid; flex:1; gap:3px; }
+.fm-identity-text b { font-size:15px; font-weight:630; }
+.fm-entity > .fm-icon { color:var(--muted); width:14px; }
+.fm-shell .fm-badge[data-up] { display:inline-flex; gap:5px; align-items:center; flex:none; max-width:60%; border-radius:16px; padding:4px 9px; font-size:11px; font-weight:550; color:var(--muted); background:var(--bg); }
+.fm-shell .fm-badge[data-up=true] { color:var(--up); background:#16bc9916; }
+.fm-shell dialog.fm-detail {
+	position:fixed; inset:auto 0 0; margin:0 auto; width:100%; max-width:100%;
+	max-height:90vh; max-height:90dvh; background:var(--bg); color:var(--text);
+	padding:12px 0 calc(12px + env(safe-area-inset-bottom)); overflow:hidden; border:0;
+	border-radius:24px 24px 0 0; text-align:left;
+}
+.fm-shell dialog.fm-detail[open] { display:flex; flex-direction:column; }
+.fm-detail::backdrop { background:#08173866; backdrop-filter:blur(3px); }
+.fm-shell dialog.fm-detail[data-full=true] { height:100%; max-height:100dvh; border-radius:0; padding-top:calc(12px + env(safe-area-inset-top)); }
+.fm-shell dialog.fm-detail[data-full=true] .fm-dismiss { right:auto; left:0; }
+.fm-detail .fm-detail-head { margin:0 12px; flex:none; }
+.fm-detail > .fm-segments { flex:none; margin:10px 12px 0; }
+.fm-detail:has(> .fm-segments) { height:87dvh; }
+.fm-detail-content { overflow-y:auto; overscroll-behavior:contain; padding:0 14px 12px; scrollbar-width:none; }
+.fm-detail-footer { flex:none; padding:6px 14px 0; }
+.fm-detail-footer:empty { display:none; }
+@media(max-width:359px) {
+	.fm-shell button.fm-segment { font-size:12px; padding-inline:7px; }
+	.fm-shell .fm-entity { gap:7px; }
+	.fm-shell .fm-entity .fm-symbol { width:34px; height:34px; border-radius:10px; }
+}
+
+.fm-traffic-panel,.fm-client-detail {
+	--traffic-up:#d65b0a; --traffic-down:#247bff; --traffic-label:#8e8e93; --traffic-track:#e8e8ed5c;
+}
+[data-darkmode=true] :is(.fm-traffic-panel,.fm-client-detail) {
+	--traffic-up:#ffb05b; --traffic-down:#82b7ff; --traffic-label:#92969e; --traffic-track:#34383e5c;
+}

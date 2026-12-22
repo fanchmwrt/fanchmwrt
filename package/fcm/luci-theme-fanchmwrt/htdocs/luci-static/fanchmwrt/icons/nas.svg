@@ -1,0 +1,7 @@
+<!-- ByteDance IconPark, source/Hardware/hard-disk.svg (Apache-2.0, see LICENSE-IconPark.txt).
+     Adapted for FanchmWrt with monochrome strokes and sidebar line weight. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+	<path d="M44 29H4V42H44V29Z"/>
+	<path d="M35.5 38C36.8807 38 38 36.8807 38 35.5C38 34.1193 36.8807 33 35.5 33C34.1193 33 33 34.1193 33 35.5C33 36.8807 34.1193 38 35.5 38Z" fill="currentColor" stroke="none"/>
+	<path d="M4 28.9998L9.03837 4.99902H39.0205L44 28.9998"/>
+</svg>

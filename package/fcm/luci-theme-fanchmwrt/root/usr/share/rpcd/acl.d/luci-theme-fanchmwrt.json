@@ -1,0 +1,19 @@
+{
+	"luci-theme-fanchmwrt": {
+		"description": "Read interface, wireless and connection data for FanchmWrt mobile",
+		"read": {
+			"ubus": {
+				"luci": [ "getRealtimeStats", "getConntrackList" ],
+				"luci-rpc": [ "getNetworkDevices", "getWirelessDevices" ],
+				"network.device": [ "status" ],
+				"iwinfo": [ "devices", "info" ],
+				"network.interface": [ "dump" ]
+			}
+		}
+	},
+	"fanchmwrt-theme-settings": {
+		"description": "Manage FanchmWrt login appearance",
+		"read": { "uci": [ "fanchmwrt" ] },
+		"write": { "uci": [ "fanchmwrt" ] }
+	}
+}

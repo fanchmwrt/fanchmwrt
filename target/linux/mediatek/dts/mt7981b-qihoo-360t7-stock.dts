@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+#include "mt7981b-qihoo-360t7.dts"
+
+/ {
+	model = "Qihoo 360T7 (stock layout, 36 MiB UBI)";
+	compatible = "qihoo,360t7-stock", "mediatek,mt7981";
+};
+
+&{/chosen} {
+	/delete-property/ bootargs-append;
+	/delete-property/ rootdisk;
+};
+
+&spi0 {
+	spi_nand@0 {
+		mediatek,nmbm;
+		mediatek,bmt-max-ratio = <1>;
+		mediatek,bmt-max-reserved-blocks = <64>;
+	};
+};
+
+&partitions {
+	partition@580000 {
+		reg = <0x580000 0x2400000>;
+		/delete-node/ volumes;
+	};
+
+	partition@2980000 {
+		label = "firmware-1";
+		reg = <0x2980000 0x2400000>;
+		read-only;
+	};
+
+	partition@4d80000 {
+		label = "plugin";
+		reg = <0x4d80000 0x2400000>;
+		read-only;
+	};
+
+	partition@7300000 {
+		reg = <0x7300000 0x400000>;
+	};
+};

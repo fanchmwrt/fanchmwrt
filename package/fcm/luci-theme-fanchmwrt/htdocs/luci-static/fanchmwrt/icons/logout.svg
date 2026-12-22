@@ -1,0 +1,7 @@
+<!-- ByteDance IconPark, source/Arrows/logout.svg (Apache-2.0, see LICENSE-IconPark.txt).
+     Adapted for FanchmWrt with monochrome strokes and sidebar line weight. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+	<path d="M23.9917 6H6V42H24"/>
+	<path d="M33 33L42 24L33 15"/>
+	<path d="M16 23.9917H42"/>
+</svg>

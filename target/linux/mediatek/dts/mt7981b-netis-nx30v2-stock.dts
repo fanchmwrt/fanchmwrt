@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+#include "mt7981b-netis-nx30v2.dts"
+
+/ {
+	model = "Netcore N30 Pro (stock layout)";
+	compatible = "netis,nx30v2-stock", "mediatek,mt7981";
+};
+
+&{/chosen} {
+	/delete-property/ rootdisk;
+};
+
+&spi0 {
+	spi_nand@0 {
+		mediatek,nmbm;
+		mediatek,bmt-max-ratio = <1>;
+		mediatek,bmt-max-reserved-blocks = <64>;
+
+		partitions {
+			partition@0 {
+				read-only;
+			};
+
+			partition@180000 {
+				read-only;
+			};
+
+			partition@380000 {
+				read-only;
+			};
+
+			partition@580000 {
+				/delete-node/ volumes;
+			};
+		};
+	};
+};

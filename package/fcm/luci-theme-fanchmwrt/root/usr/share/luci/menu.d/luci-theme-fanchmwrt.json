@@ -1,0 +1,9 @@
+{
+	"admin/fanchmwrt_mobile": {
+		"order": 9999,
+		"action": {
+			"type": "template",
+			"path": "fanchmwrt/mobile"
+		}
+	}
+}

@@ -1,0 +1,6 @@
+<!-- ByteDance IconPark, source/Charts/chart-line.svg (Apache-2.0, see LICENSE-IconPark.txt).
+     Adapted for FanchmWrt with monochrome strokes and sidebar line weight. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+	<path d="M6 6V42H42"/>
+	<path d="M14 34L22 18L32 27L42 6"/>
+</svg>

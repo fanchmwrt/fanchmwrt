@@ -1,0 +1,5 @@
+.fm-counters { display:flex; gap:22px; padding:12px 0 0; margin-top:13px; border-top:1px solid var(--edge); }
+.fm-counters span { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:550; }
+.fm-counters .fm-icon { width:16px; height:16px; color:var(--down); }
+.fm-counters span + span .fm-icon { color:var(--up); }
+.fm-ssid { margin-top:14px; border-top:1px solid var(--edge); padding-top:14px; }

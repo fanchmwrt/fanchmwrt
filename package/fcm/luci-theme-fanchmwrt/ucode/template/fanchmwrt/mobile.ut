@@ -1,0 +1,21 @@
+{% include('header') %}
+<div id="fm-host" data-user="{{ entityencode(ctx.authuser ?? '', true) }}">
+	<span class="spinning">{{ _('Loading view…') }}</span>
+	<a hidden href="{{ dispatcher.build_url('admin') }}?fanchmwrt_classic=1">{{ _('Main menu') }}</a>
+</div>
+<script>
+	(function() {
+		var host = document.getElementById('fm-host');
+		L.require('fanchmwrt.mobile.shell').then(function(module) {
+			return module.start(host);
+		}).catch(function(error) {
+			console.error('FanchmWrt mobile', error);
+			document.documentElement.classList.remove('fm-mobile');
+			document.querySelectorAll('.fm-shell,.fm-sheet,.fm-plugin').forEach(function(node) { node.remove(); });
+			host.hidden = false;
+			host.querySelector('span').hidden = true;
+			host.querySelector('a').hidden = false;
+		});
+	})();
+</script>
+{% include('footer') %}

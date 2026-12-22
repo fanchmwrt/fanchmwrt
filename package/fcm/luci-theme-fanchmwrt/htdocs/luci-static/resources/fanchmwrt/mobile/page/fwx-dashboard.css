@@ -1,0 +1,23 @@
+/* Keep the native FWX grid and chart styling. Only fit the LuCI wrapper to the frame. */
+html.in-frame body {
+	padding: 14px;
+	background: var(--shell-window-menu-bg);
+	color: var(--shell-window-fg);
+	overflow-y: auto;
+}
+html.in-frame body > header { display: none; }
+html.in-frame #maincontent {
+	display: block;
+	max-width: none;
+	width: auto;
+	margin: 0;
+	padding: 0;
+}
+html.in-frame #maincontent :is(.cbi-map,.cbi-section,.cbi-section-node):has(.dash) {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	background: transparent;
+}
+html.in-frame .dash > * { min-width: 0; }

@@ -1,0 +1,315 @@
+/* All controls live in the theme settings dialog, outside the plugin's layout. */
+dialog.fwt-settings {
+	--fwt-line: var(--border-color-low);
+	position: fixed;
+	inset: 0;
+	width: min(1000px, 94vw);
+	max-width: none;
+	max-height: 92vh;
+	max-height: 92dvh;
+	margin: auto;
+	padding: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	border: 1px solid var(--fwt-line);
+	border-radius: 18px;
+	background: var(--dialog-background);
+	color: var(--text-color-high);
+	box-shadow: 0 24px 80px rgb(8 20 43 / 28%);
+	font: inherit;
+	font-size: 14px;
+	line-height: 1.5;
+}
+.fwt-settings::backdrop {
+	background: rgb(8 17 35 / 42%);
+	backdrop-filter: blur(3px);
+}
+.fwt-settings [hidden] { display: none !important; }
+.fwt-settings .fwt-heading,
+.fwt-settings .fwt-actions,
+.fwt-settings .fwt-row,
+.fwt-settings .fwt-color {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.fwt-settings .fwt-heading {
+	padding: 15px 22px;
+	border-bottom: 1px solid var(--fwt-line);
+}
+.fwt-settings h2,
+.fwt-settings h3 {
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	color: var(--text-color-highest);
+	font-weight: 600;
+	line-height: 1.5;
+}
+.fwt-settings h2 { font-size: 18px; }
+.fwt-settings h3 { font-size: 14px; }
+.fwt-settings .fwt-heading > span {
+	margin-left: 3px;
+	padding: 2px 9px;
+	border-radius: 6px;
+	font-size: 12px;
+	color: var(--selection-text);
+	background: var(--selection-background);
+}
+.fwt-settings .fwt-content {
+	display: grid;
+	grid-template-columns: minmax(254px, 32%) minmax(0, 1fr);
+}
+.fwt-settings .fwt-controls,
+.fwt-settings .fwt-preview {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 22px;
+}
+.fwt-settings .fwt-background {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin-top: 4px;
+	padding-top: 18px;
+	border-top: 1px solid var(--fwt-line);
+}
+.fwt-settings .fwt-preview {
+	border-left: 1px solid var(--fwt-line);
+	background: var(--content-background);
+}
+.fwt-settings .fwt-screen {
+	position: relative;
+	flex: 1;
+	min-height: 300px;
+	overflow: hidden;
+	border-radius: 12px;
+	border: 1px solid var(--fwt-line);
+	background: var(--card-background);
+}
+.fwt-settings .fwt-screen iframe {
+	display: block;
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	max-width: none;
+	max-height: none;
+	border: 0;
+	transform-origin: 0 0;
+	pointer-events: none;
+}
+.fwt-settings label {
+	display: block;
+	margin: 0;
+	padding: 0;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+.fwt-settings .fwt-row {
+	justify-content: space-between;
+	min-height: 24px;
+	font-size: 13px;
+}
+.fwt-settings .fwt-color,
+.fwt-settings .fwt-count,
+.fwt-settings .fwt-slider .fwt-row > span:last-child {
+	font-variant-numeric: tabular-nums;
+	font-size: 12px;
+	color: var(--text-color-medium);
+}
+.fwt-settings .fwt-controls small,
+.fwt-settings .fwt-status {
+	color: var(--text-color-medium);
+	font-size: 12px;
+	line-height: 1.5;
+}
+.fwt-settings .fwt-controls input {
+	display: block;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	cursor: pointer;
+}
+.fwt-settings .fwt-controls .fwt-title-field input {
+	width: 100%;
+	height: 34px;
+	margin-top: 5px;
+	padding: 0 10px;
+	font-size: 13px;
+	cursor: text;
+	border: 1px solid var(--border-color-medium);
+	border-radius: 8px;
+	color: var(--text-color-high);
+	background: var(--card-background);
+}
+.fwt-settings .fwt-controls input[type="color"] {
+	width: 36px;
+	height: 26px;
+	padding: 3px;
+	background: var(--card-background);
+	border: 1px solid var(--border-color-medium);
+	border-radius: 7px;
+}
+.fwt-settings input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.fwt-settings input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
+.fwt-settings input[type="color"]::-moz-color-swatch { border: 0; border-radius: 4px; }
+.fwt-settings .fwt-controls input[type="range"] {
+	appearance: auto;
+	width: 100%;
+	height: 16px;
+	margin-top: 4px;
+	background: transparent;
+	accent-color: var(--primary-color-medium);
+}
+.fwt-settings button.fwt-info {
+	display: inline-grid;
+	place-items: center;
+	min-width: 0;
+	width: 17px;
+	height: 17px;
+	padding: 0;
+	border: 1px solid var(--border-color-high);
+	border-radius: 50%;
+	color: var(--text-color-medium);
+	font-size: 12px;
+	line-height: 1;
+	font-weight: 600;
+	background: transparent;
+}
+.fwt-settings button.fwt-info:is(:hover, [aria-expanded="true"]) {
+	border-color: var(--primary-color-high);
+	color: var(--primary-color-high);
+	background: var(--selection-background);
+}
+.fwt-settings #fwt-storage {
+	position: absolute;
+	bottom: calc(100% - 8px);
+	left: 0;
+	z-index: 2;
+	display: grid;
+	gap: 9px;
+	width: 312px;
+	max-height: min(340px, 56vh);
+	overflow: auto;
+	padding: 16px;
+	border-radius: 12px;
+	border: 1px solid var(--border-color-medium);
+	background: var(--dialog-background);
+	box-shadow: 0 8px 32px rgb(7 22 51 / 18%);
+	font-size: 12px;
+	color: var(--text-color-medium);
+	font-variant-numeric: tabular-nums;
+}
+.fwt-settings #fwt-storage code {
+	padding: 0;
+	margin-top: -5px;
+	font-size: 12px;
+	background: none;
+	border: 0;
+	color: var(--text-color-high);
+	white-space: normal;
+	overflow-wrap: anywhere;
+	user-select: text;
+}
+.fwt-settings .fwt-usage {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+.fwt-settings .fwt-usage strong {
+	color: var(--text-color-high);
+	font-weight: 600;
+}
+.fwt-settings #fwt-storage progress {
+	width: 100%;
+	height: 6px;
+	accent-color: var(--primary-color-medium);
+}
+.fwt-settings .fwt-actions {
+	position: sticky;
+	bottom: 0;
+	padding: 15px 22px;
+	border-top: 1px solid var(--fwt-line);
+	background: var(--dialog-background);
+}
+.fwt-settings .fwt-status { margin-right: auto; }
+.fwt-settings .fwt-status.error { color: var(--error-color-medium); }
+.fwt-settings button {
+	appearance: none;
+	flex: none;
+	height: 34px;
+	min-width: 74px;
+	padding: 0 14px;
+	margin: 0;
+	border: 1px solid var(--border-color-medium);
+	border-radius: 8px;
+	color: var(--text-color-high);
+	background: var(--card-background);
+	box-shadow: none;
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+}
+.fwt-settings button:hover { background: var(--background-color-medium); }
+.fwt-settings button.fwt-save {
+	background: var(--primary-color-medium);
+	color: var(--on-primary-color);
+	border-color: transparent;
+}
+.fwt-settings button.fwt-save:hover { background: var(--primary-color-low); }
+.fwt-settings button.fwt-choose {
+	flex: 1;
+	background: var(--selection-background);
+	color: var(--selection-text);
+	border-color: transparent;
+}
+.fwt-settings button.fwt-choose:hover { border-color: currentColor; }
+.fwt-settings button.fwt-close,
+.fwt-settings button.fwt-reset,
+.fwt-settings button.fwt-remove {
+	min-width: 0;
+	padding: 0 7px;
+	border-color: transparent;
+	background: transparent;
+	color: var(--text-color-medium);
+}
+.fwt-settings button.fwt-close {
+	width: 32px;
+	height: 32px;
+	margin-left: auto;
+	font-size: 23px;
+	line-height: 1;
+}
+.fwt-settings button.fwt-close:hover,
+.fwt-settings button.fwt-reset:hover { background: var(--background-color-medium); }
+.fwt-settings button.fwt-remove:hover { color: var(--error-color-medium); }
+.fwt-settings button:disabled { opacity: .55; cursor: wait; }
+.fwt-settings .fwt-color button.fwt-auto {
+	min-width: 0;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--primary-color-high);
+	font-size: 12px;
+	white-space: nowrap;
+}
+.fwt-settings .fwt-color button.fwt-auto:hover:not(:disabled) { text-decoration: underline; }
+.fwt-settings .fwt-color button.fwt-auto:disabled {
+	color: var(--text-color-medium);
+	opacity: 1;
+	cursor: default;
+}
+.fwt-settings :is(input, button):focus-visible {
+	outline: 2px solid var(--primary-color-medium);
+	outline-offset: 2px;
+}
+@media (max-width: 840px) {
+	.fwt-settings .fwt-controls, .fwt-settings .fwt-preview { padding: 16px; }
+}

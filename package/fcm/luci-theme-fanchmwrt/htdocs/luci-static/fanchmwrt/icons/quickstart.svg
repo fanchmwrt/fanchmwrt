@@ -1,0 +1,6 @@
+<!-- ByteDance IconPark, source/Build/home-two.svg (Apache-2.0, see LICENSE-IconPark.txt).
+     Adapted for FanchmWrt with monochrome strokes and sidebar line weight. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+	<path d="M44 44V20L24 4L4 20L4 44H16V26H32V44H44Z"/>
+	<path d="M24 44V34"/>
+</svg>

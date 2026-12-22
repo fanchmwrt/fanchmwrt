@@ -176,7 +176,8 @@ mercusys,mr90x-v1-ubi)
 netcore,n60)
 	ucidef_set_led_netdev "wan" "WAN" "mdio-bus:06:green:wan" "eth1" "link tx rx"
 	;;
-netcore,n60-pro)
+netcore,n60-pro|\
+netcore,n60-pro-stock)
 	ucidef_set_led_netdev "lan1" "LAN1" "mdio-bus:05:green:lan" "lan1" "link tx rx"
 	ucidef_set_led_netdev "wanact" "WANACT" "mdio-bus:06:green:wan" "eth1" "tx rx"
 	ucidef_set_led_netdev "wanlink" "WANLINK" "blue:wan" "eth1" "link"
@@ -198,7 +199,8 @@ netgear,wax220)
 netis,n6-v2)
 	ucidef_set_led_netdev "wan" "WAN" "blue:wan" "wan" "link tx rx"
 	;;
-netis,nx30v2)
+netis,nx30v2|\
+netis,nx30v2-stock)
 	ucidef_set_led_netdev "wanlink" "WANLINK" "blue:wan" "eth1" "link"
 	ucidef_set_led_netdev "wanact" "WANACT" "blue:wan-online" "eth1" "tx rx"
 	;;

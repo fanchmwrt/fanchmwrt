@@ -1,0 +1,65 @@
+.fm-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(30%,100px),1fr)); gap:14px 6px; margin:16px 0 4px; }
+.fm-metric { display:grid; gap:4px; }
+.fm-metric small { display:flex; align-items:center; gap:6px; }
+.fm-metric small::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--series); }
+.fm-metric b { color:var(--series); font-size:clamp(14px,4vw,19px); font-weight:650; }
+.fm-chart { margin-top:24px; font-size:10px; color:var(--muted); }
+.fm-graph { display:flex; gap:7px; height:clamp(142px,38vw,200px); }
+.fm-scale { display:flex; flex-direction:column; justify-content:space-between; margin:-7px 0; width:52px; flex:none; text-align:right; }
+.fm-plot { display:flex; gap:2px; position:relative; flex:1; border-bottom:1px solid var(--edge); background:linear-gradient(var(--edge) 1px,transparent 1px) 0 0 / 100% 25%; }
+.fm-plot svg { display:block; width:100%; height:100%; overflow:visible; }
+.fm-ticks { display:flex; justify-content:space-between; margin:9px 0 0 58px; }
+.fm-metric b { letter-spacing:-.025em; }
+.fm-summary > div { display:flex; align-items:center; font-size:13px; padding:12px 0; gap:5px; }
+.fm-summary > div:last-child { padding-bottom:0; }
+.fm-summary > div + div,.fm-connection + .fm-connection { border-top:1px solid var(--edge); }
+.fm-summary > div > * { flex:1; text-align:right; font-weight:550; }
+.fm-summary > div > span { flex:0 0 18%; text-align:left; color:var(--muted); }
+.fm-connections .fm-connection { padding:10px 0; line-height:1.7; font-size:12px; }
+.fm-connections .fm-connection b { color:var(--down); }
+@media(max-width:359px) {
+	.fm-summary > div { font-size:12px; }
+	.fm-plot { gap:1px; }
+	.fm-ticks { font-size:9px; }
+}
+
+/* FanchmWrt traffic. The plot is 190px including the top inset and time labels. */
+.fm-traffic-panel { --traffic-grid:#e5e7ebb8; --plot-height:154px; display:grid; gap:10px; margin-top:10px; }
+[data-darkmode=true] .fm-traffic-panel { --traffic-grid:#353940b8; }
+.fm-traffic-totals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.fm-traffic-totals > div,.fm-traffic-card { background:var(--card); border-radius:8px; }
+.fm-traffic-totals > div { padding:11px 4px; text-align:center; color:#0ea5e9; }
+.fm-traffic-totals b { display:block; font-weight:600; font-size:clamp(13px,4vw,15px); line-height:1.3; white-space:nowrap; }
+.fm-traffic-totals > div:first-child { color:var(--traffic-up); }
+.fm-traffic-totals > div:nth-child(2) { color:var(--traffic-down); }
+.fm-traffic-totals small { display:block; margin-top:4px; font-size:10px; color:var(--traffic-label); }
+.fm-traffic-card { padding:10px 10px 8px; }
+.fm-traffic-card .fm-heading strong { font-size:15px; font-weight:600; }
+.fm-traffic-history,.fm-traffic-legend { display:flex; justify-content:space-between; margin-top:8px; font-size:11px; color:var(--traffic-label); }
+.fm-traffic-legend { justify-content:center; gap:18px; }
+.fm-traffic-legend span { display:flex; align-items:center; gap:5px; }
+.fm-traffic-legend span::before { content:""; width:12px; height:6px; border-radius:3px; background:var(--traffic-up); }
+.fm-traffic-legend span + span::before { background:var(--traffic-down); }
+.fm-traffic-chart {
+	display:grid; grid-template-columns:fit-content(25%) 1fr; grid-template-rows:var(--plot-height) 24px;
+	column-gap:4px; padding-top:12px; margin-top:8px; font-size:10px; color:var(--traffic-label); white-space:nowrap;
+}
+.fm-traffic-scale,.fm-traffic-grid { display:flex; flex-direction:column; justify-content:space-between; }
+.fm-traffic-scale { text-align:right; line-height:0; }
+.fm-traffic-grid { position:absolute; inset:0; pointer-events:none; }
+.fm-traffic-grid i { height:1px; background:var(--traffic-grid); }
+.fm-traffic-plot { position:relative; display:flex; }
+.fm-shell button.fm-traffic-slot { position:relative; display:flex; justify-content:center; flex:1; touch-action:manipulation; }
+.fm-traffic-track {
+	display:flex; flex-direction:column; justify-content:flex-end; align-items:center;
+	width:min(50%,10px); height:100%; border-radius:99px; background:var(--traffic-track);
+}
+.fm-traffic-track i {
+	--height:calc(var(--plot-height) * var(--ratio));
+	width:min(100%,var(--height)); height:var(--height); border-radius:99px;
+	background:linear-gradient(to top,var(--traffic-up) var(--split),var(--traffic-down) var(--split));
+}
+.fm-traffic-ticks { grid-column:2; position:relative; font-size:9px; }
+.fm-traffic-ticks span { position:absolute; left:var(--center); bottom:0; transform:translateX(-50%); }
+.fm-traffic-ticks span:first-child:not(:only-child) { left:0; transform:none; }
+.fm-traffic-ticks span:last-child:not(:only-child) { left:auto; right:0; transform:none; }

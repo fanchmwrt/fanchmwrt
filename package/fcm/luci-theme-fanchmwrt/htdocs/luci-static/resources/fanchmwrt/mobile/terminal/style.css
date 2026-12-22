@@ -1,0 +1,165 @@
+.fm-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+
+/* FanchmWrt cards. The name opens the card, while the permission badge has its own action. */
+.fm-page[data-page=terminal] .fm-caption { font-size:12px; font-weight:400; margin:10px 2px 8px; }
+.fm-fwx-card { position:relative; isolation:isolate; padding:12px 13px; background:var(--card); border-radius:8px; }
+.fm-fwx-card + .fm-fwx-card { margin-top:8px; }
+.fm-fwx-identity,.fm-fwx-title,.fm-fwx-line,.fm-fwx-rates,.fm-fwx-usage,.fm-client-apps {
+	display:flex; align-items:center;
+}
+.fm-fwx-identity { gap:10px; }
+.fm-fwx-name { flex:1; }
+.fm-fwx-title { gap:6px; }
+.fm-fwx-card .fm-fwx-name > small,.fm-fwx-card .fm-client-url {
+	display:block; margin-top:4px; font-size:11px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.fm-shell .fm-fwx-title button.fm-terminal {
+	position:static; display:flex; align-items:center; gap:5px; flex:1; padding:0; margin:0; background:none; box-shadow:none;
+	border-radius:0; width:auto; font-size:14px;
+}
+.fm-fwx-title .fm-terminal b { font-weight:600; line-height:1.4; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fm-fwx-title .fm-terminal::after { content:""; position:absolute; inset:0; z-index:1; border-radius:8px; cursor:pointer; }
+.fm-fwx-title .fm-terminal:focus-visible::after { outline:2px solid var(--down); }
+.fm-band { flex:none; font-size:10px; line-height:1.1; padding:1px 4px; color:var(--muted); border:1px solid var(--edge); border-radius:4px; }
+.fm-shell .fm-fwx-title button.fm-client-policy {
+	position:relative; z-index:2; flex:none; padding:3px 7px; font-size:10px; line-height:1.4; font-weight:700; border-radius:99px;
+}
+.fm-fwx-title .fm-client-policy::after { content:""; position:absolute; inset:-7px -3px; }
+.fm-fwx-title .fm-client-policy[data-policy=app_limited] { background:#ff950026; color:#e68000; }
+.fm-fwx-title .fm-client-policy[data-policy=mac_blocked] { background:#ff3b3026; color:#ff3b30; }
+.fm-policy-detail { display:grid; justify-items:center; gap:12px; padding:4px 0 10px; }
+.fm-fwx-line { gap:4px 12px; justify-content:space-between; flex-wrap:wrap; margin-top:10px; }
+.fm-fwx-rates,.fm-fwx-usage { flex-wrap:wrap; gap:4px 12px; font-size:12px; }
+.fm-fwx-rates span { white-space:nowrap; font-weight:500; }
+.fm-fwx-rates b { color:#00c4cc; margin-right:2px; }
+.fm-fwx-rates span + span b { color:#4facfe; }
+.fm-fwx-usage { gap:4px 18px; justify-content:flex-end; margin-left:auto; }
+.fm-fwx-usage span { white-space:nowrap; background:var(--bg); border-radius:5px; color:var(--muted); padding:3px 6px; font-size:11px; }
+.fm-fwx-line:has(.fm-client-apps) { flex-wrap:nowrap; column-gap:8px; }
+.fm-client-apps { flex:none; flex-wrap:wrap; max-width:100%; gap:4px 5px; }
+.fm-fwx-line:has(.fm-fwx-usage) .fm-client-apps { flex:1; min-width:24px; }
+.fm-client-app { display:block; width:24px; height:24px; position:relative; pointer-events:none; }
+.fm-client-app .fm-glyph { display:grid; place-items:center; width:24px; height:24px; border-radius:5px; font-size:10px; }
+.fm-client-app[data-active=true]::after {
+	content:""; position:absolute; top:-2px; left:-2px; width:8px; height:8px; border-radius:50%; background:#22c55e;
+	box-sizing:border-box; border:1.5px solid var(--card);
+}
+.fm-client-url { text-align:right; color:var(--muted); }
+.fm-fwx-card .fm-fwx-line .fm-client-url { flex:1; margin-top:0; }
+.fm-shell .fm-detail-footer button { display:block; width:100%; font-weight:600; padding:13px 8px; text-align:center; border-radius:14px; background:var(--card); }
+.fm-shell .fm-detail-footer .fm-danger { color:white; background:#df3444; }
+.fm-confirm { text-align:center; margin:6px 0 14px; }
+.fm-confirm small { display:block; }
+.fm-shell .fm-actions button { flex:1; }
+
+/* Terminal sheets use a fixed header and footer, with only the data pane scrolling. */
+.fm-shell dialog.fm-client-detail {
+	height:80dvh; max-height:80dvh; border-radius:12px 12px 0 0; padding:0;
+}
+.fm-client-detail .fm-detail-head {
+	margin:0; background:var(--card); padding:14px 10px 14px 16px; gap:10px; justify-content:flex-start;
+}
+.fm-client-detail .fm-detail-head strong { flex:1; font-size:15px; font-weight:700; }
+.fm-client-avatar {
+	display:grid; place-items:center; flex:none; width:40px; height:40px; border-radius:10px;
+	color:white; font-weight:700; font-size:16px;
+}
+.fm-client-avatar .fm-brand-logo { display:block; width:34px; height:34px; object-fit:contain; }
+.fm-client-avatar .fm-brand-logo.is-wordmark { width:46px; max-width:none; object-fit:cover; }
+[data-darkmode=true] .fm-brand-logo.is-wordmark:not([data-brand=lenovo]):not([data-brand=imou]),
+[data-darkmode=true] .fm-brand-logo[data-brand=iflytek],
+[data-darkmode=true] .fm-brand-logo[data-brand=apple] { filter:brightness(0) invert(1); }
+[data-darkmode=true] .fm-brand-logo[data-brand=huawei] { filter:invert(1) hue-rotate(180deg); }
+.fm-client-detail .fm-detail-head button.fm-dismiss { position:static; flex:none; color:var(--muted); }
+:is(.fm-client-detail .fm-detail-head,.fm-fwx-title) .fm-badge[data-state] { padding:3px 7px; font-size:10px; font-weight:700; }
+:is(.fm-client-detail .fm-detail-head,.fm-fwx-title) .fm-badge::before { display:none; }
+:is(.fm-client-detail .fm-detail-head,.fm-fwx-title) .fm-badge[data-state=active] { color:#16a34a; background:#22c55e1a; }
+:is(.fm-client-detail .fm-detail-head,.fm-fwx-title) .fm-badge[data-state=online] { color:var(--down); background:var(--soft); }
+.fm-client-detail > .fm-segments { background:none; margin:0; padding:0 12px; border-radius:0; gap:13px; scroll-padding-inline:12px; }
+.fm-client-detail > .fm-segments button.fm-segment {
+	padding:7px 0 6px; font-size:12px; font-weight:400; flex:0 0 auto; color:var(--traffic-label);
+}
+.fm-client-detail > .fm-segments button.fm-segment[aria-pressed=true] { background:none; box-shadow:none; font-weight:550; color:var(--down); }
+.fm-client-detail > .fm-segments button::after {
+	content:""; display:block; margin:3px auto 0; width:0; height:2px; background:currentColor; border-radius:2px;
+}
+.fm-client-detail > .fm-segments button[aria-pressed=true]::after { width:16px; }
+.fm-client-detail .fm-detail-content { flex:1 1 auto; min-height:0; padding:0 14px 12px; }
+.fm-client-detail .fm-detail-content .fm-card { padding:12px 13px; border-radius:8px; margin:0 0 10px; box-shadow:none; }
+.fm-client-detail .fm-heading { margin-bottom:7px; }
+.fm-client-detail .fm-heading strong { font-size:14px; font-weight:600; }
+.fm-client-detail .fm-row { align-items:center; padding:9px 0; font-size:13px; }
+.fm-client-detail .fm-row + .fm-row { border-top:1px solid var(--edge); }
+.fm-client-detail .fm-row button.fm-link { display:inline-flex; align-items:center; min-height:0; gap:6px; color:inherit; font-size:13px; }
+.fm-client-detail .fm-row .fm-link span { max-width:none; overflow-wrap:anywhere; flex-shrink:1; }
+.fm-client-detail .fm-row .fd-icon { width:16px; height:16px; color:var(--down); }
+.fm-client-detail .fm-detail-footer { padding:12px 12px calc(12px + env(safe-area-inset-bottom)); background:var(--card); }
+.fm-client-detail .fm-detail-footer:empty { display:block; padding:0 0 env(safe-area-inset-bottom); background:none; }
+.fm-client-detail .fm-detail-footer button.fm-danger { border-radius:24px; background:#ff3b30; }
+.fm-client-detail[data-blocked=true] .fm-detail-footer > button.fm-danger { color:var(--text); background:var(--edge); }
+.fm-client-detail .fm-confirm { overflow-wrap:anywhere; }
+.fm-client-totals { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.fm-client-totals > div { display:grid; justify-items:center; gap:4px; padding:9px 4px; background:var(--bg); border-radius:8px; }
+.fm-client-totals b { color:var(--tone); font-size:13px; font-weight:700; }
+.fm-client-detail .fm-client-totals small,.fm-client-detail .fm-app-record small { font-size:11px; color:var(--traffic-label); }
+.fm-client-hint { margin-bottom:8px; padding:10px; font-size:12px; color:var(--down); background:var(--soft); border-radius:8px; }
+.fm-client-rule + .fm-client-rule { margin-top:15px; }
+.fm-rule-title { display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:6px; }
+.fm-rule-title small { flex:1; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+.fm-client-policy { padding:3px 7px; font-size:11px; color:#16a34a; background:#34c75926; border-radius:16px; }
+.fm-client-policy[data-policy=app_limited] { color:#ff9500; background:#ff950026; }
+.fm-client-policy[data-policy=mac_blocked] { color:#ff3b30; background:#ff3b3026; }
+.fm-client-rule .fm-bar i { height:4px; background:#34c759; }
+.fm-client-rule .fm-bar[data-exceeded=true] i { background:#ff3b30; }
+
+/* Paired hourly bars and daily stacks have a common scale within each chart. */
+.fm-client-track { display:flex; align-items:center; height:5px; background:var(--traffic-track); border-radius:99px; }
+.fm-client-track > span { display:flex; height:100%; overflow:hidden; border-radius:inherit; }
+.fm-client-hour,.fm-client-day { display:grid; align-items:center; color:var(--traffic-label); }
+.fm-client-hour { grid-template-columns:38px 1fr 66px; padding:6px 0; font-size:12px; }
+.fm-client-hour .fm-client-pair { display:grid; gap:5px; }
+.fm-client-detail .fm-client-hour small { font-size:10px; color:inherit; text-align:right; }
+.fm-client-detail .fm-subrange { margin:2px 0 8px; }
+.fm-client-detail .fm-subrange .fm-segments { gap:6px; }
+.fm-client-detail .fm-subrange button.fm-segment { padding:5px 10px; font-size:12px; border-radius:8px; background:var(--card); }
+.fm-client-detail .fm-subrange button.fm-segment[aria-pressed=true] { background:var(--soft); color:var(--down); }
+.fm-client-detail button.fm-client-refresh { width:32px; height:32px; display:grid; place-items:center; }
+.fm-client-detail .fm-client-refresh .fm-icon { width:19px; height:19px; color:var(--down); }
+.fm-client-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 14px; margin:4px 0 8px; }
+.fm-client-legend span { display:flex; align-items:center; gap:5px; color:var(--traffic-label); font-size:11px; }
+.fm-client-legend span::before { content:""; flex:none; width:12px; height:6px; background:var(--tone); border-radius:3px; }
+.fm-client-days { display:grid; grid-auto-rows:minmax(24px,1fr); min-height:116px; padding:4px 0; }
+.fm-client-day { grid-template-columns:44px 1fr 70px; font-size:10px; }
+.fm-client-day + .fm-client-day { border-top:1px solid var(--edge); }
+.fm-client-day .fm-client-track { height:6px; }
+.fm-client-day > span:last-child { text-align:right; }
+.fm-client-detail .fm-feedback:empty { display:none; }
+
+/* Application time distribution, hourly rankings and visits. */
+.fm-usage-ring { position:relative; width:min(186px,100%); aspect-ratio:1; margin:12px auto 16px; }
+.fm-usage-ring svg { display:block; width:100%; height:100%; transform:rotate(-90deg); fill:none; stroke-width:18; }
+.fm-usage-ring circle { cursor:pointer; }
+.fm-ring-center { position:absolute; inset:0 21%; display:grid; align-content:center; justify-items:center; text-align:center; pointer-events:none; }
+.fm-ring-center b { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; font-size:14px; }
+.fm-ring-center strong { font-size:21px; margin-top:4px; }
+.fm-client-detail .fm-ring-center small,.fm-client-detail .fm-app-share small { font-size:11px; }
+.fm-app-shares { display:grid; gap:5px; }
+.fm-client-detail button.fm-app-share {
+	display:flex; align-items:center; gap:10px; background:var(--bg); padding:9px 12px; border-radius:10px; font-size:13px;
+}
+.fm-client-detail button.fm-app-share[aria-pressed=true] { background:var(--soft); }
+.fm-app-share > i { flex:none; width:9px; height:9px; border-radius:50%; background:var(--tone); }
+.fm-app-share span { display:grid; flex:1; gap:2px; }
+.fm-app-share b { font-weight:600; }
+.fm-app-hour,.fm-app-record { padding:8px 0; }
+.fm-app-hour + .fm-app-hour,.fm-app-record + .fm-app-record { border-top:1px solid var(--edge); }
+.fm-app-rank { display:grid; grid-template-columns:16px minmax(0,76px) minmax(20px,1fr) 62px; align-items:center; gap:7px; margin-top:8px; font-size:12px; }
+.fm-client-detail .fm-app-rank small { font-size:11px; text-align:right; }
+.fm-app-rank .fm-client-track { background:#8e8e9326; }
+.fm-app-rank > span:nth-child(2),.fm-app-record b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fm-client-detail .fm-app-rank .fm-glyph { width:16px; height:16px; font-size:10px; border-radius:4px; }
+.fm-client-detail .fm-app-record .fm-glyph { width:22px; height:22px; font-size:12px; border-radius:5px; }
+.fm-app-record { display:flex; gap:8px; align-items:center; }
+.fm-app-record > div { display:grid; flex:1; gap:3px; }
+.fm-app-record b { font-size:13px; font-weight:500; }
+.fm-active-dot { flex:none; width:7px; height:7px; border-radius:50%; background:#22c55e; }

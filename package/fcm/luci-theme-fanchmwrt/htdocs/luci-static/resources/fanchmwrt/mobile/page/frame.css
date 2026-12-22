@@ -1,0 +1,13 @@
+html.in-frame {
+	--shell-window-menu-bg: #f2f3f5;
+	--shell-window-fg: #1b2b44;
+}
+html.in-frame[data-darkmode=true] {
+	--shell-window-menu-bg: #171b26;
+	--shell-window-fg: #e7eaf0;
+}
+html.in-frame:not(.fm-dashboard) body > header { display: block !important; }
+html.in-frame .main-layout, html.in-frame .content_panel { display: contents; }
+html.in-frame #theme-sidebar, html.in-frame body > footer { display: none !important; }
+html.in-frame #tabmenu { max-width: 100%; }
+html.in-frame #tabmenu > .tabs { overflow-x: auto; scrollbar-width: none; }

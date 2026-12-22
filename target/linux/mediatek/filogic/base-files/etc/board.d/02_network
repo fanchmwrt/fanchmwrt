@@ -11,10 +11,14 @@ mediatek_setup_interfaces()
 	abt,asr3000|\
 	buffalo,wsr-6000ax8|\
 	cmcc,rax3000m|\
+	cmcc,rax3000m-stock|\
+	cmcc,rax3000m-emmc-stock|\
 	h3c,magic-nx30-pro|\
+	h3c,magic-nx30-pro-stock|\
 	imou,hx21|\
 	konka,komi-a31|\
 	netis,nx30v2|\
+	netis,nx30v2-stock|\
 	netis,nx31|\
 	nokia,ea0326gmp|\
 	mercusys,mr80x-v3|\
@@ -65,6 +69,8 @@ mediatek_setup_interfaces()
 	netis,n6-v2|\
 	netis,nx32u|\
 	qihoo,360t7|\
+	qihoo,360t7-stock|\
+	qihoo,360t7-108m-stock|\
 	qihoo,360t7-ubi|\
 	routerich,ax3000|\
 	routerich,ax3000-ubootmod|\
@@ -77,9 +83,11 @@ mediatek_setup_interfaces()
 	iptime,ax3000sm|\
 	iptime,ax7800m-6e|\
 	jdcloud,re-cp-03|\
+	jdcloud,re-cp-03-stock|\
 	mediatek,mt7981-rfb|\
 	netcore,n60|\
 	netcore,n60-pro|\
+	netcore,n60-pro-stock|\
 	nradio,c8-668gl|\
 	ruijie,rg-x60-pro|\
 	unielec,u7981-01*|\
@@ -271,6 +279,7 @@ mediatek_setup_macs()
 	bananapi,bpi-r4-lite)
 		wan_mac=$(macaddr_add $(cat /sys/class/net/eth0/address) 1)
 		;;
+	h3c,magic-nx30-pro-stock|\
 	h3c,magic-nx30-pro)
 		wan_mac=$(mtd_get_mac_ascii pdt_data_1 ethaddr)
 		lan_mac=$(macaddr_add "$wan_mac" 1)
@@ -333,7 +342,9 @@ mediatek_setup_macs()
 		wan_mac=$(macaddr_add "$lan_mac" 2)
 		label_mac=$lan_mac
 		;;
-	qihoo,360t7)
+	qihoo,360t7|\
+	qihoo,360t7-stock|\
+	qihoo,360t7-108m-stock)
 		lan_mac=$(mtd_get_mac_ascii factory lanMac)
 		wan_mac=$(macaddr_add "$lan_mac" 1)
 		label_mac=$wan_mac
