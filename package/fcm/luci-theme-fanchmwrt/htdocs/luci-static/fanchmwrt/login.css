@@ -1,4 +1,6 @@
 body.login_page {
+	--login-control-height: 44px;
+	--login-control-font-size: 16px;
 	--login-background: #f3f7fe;
 	--login-surface: #fff;
 	--login-glass: linear-gradient(145deg, rgba(255, 255, 255, .68), rgba(255, 255, 255, .34));
@@ -96,12 +98,12 @@ body.login_page #modal_overlay::after {
 body.login_page #modal_overlay > .modal.login {
 	flex: none;
 	width: 100%;
-	max-width: 520px;
+	max-width: 420px;
 	min-width: 0;
 	margin: auto;
-	padding: 34px clamp(28px, 6vw, 48px) 32px;
+	padding: 28px clamp(24px, 6vw, 40px);
 	border: 1px solid var(--login-edge);
-	border-radius: 22px;
+	border-radius: 18px;
 	background: var(--login-glass);
 	-webkit-backdrop-filter: blur(var(--login-blur, 1.25px)) saturate(115%);
 	backdrop-filter: blur(var(--login-blur, 1.25px)) saturate(115%);
@@ -119,14 +121,16 @@ body.login_page #modal_overlay > .modal.login {
 }
 
 body.login_page .modal.login > h4 {
+	--login-logo-size: 36px;
+	--login-title-gap: 10px;
 	container-type: inline-size;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 12px;
-	margin: 0 0 26px;
+	gap: var(--login-title-gap);
+	margin: 0 0 22px;
 	color: var(--login-heading, var(--login-text));
-	font-size: 26px;
+	font-size: 22px;
 	font-weight: 650;
 	letter-spacing: -.6px;
 	line-height: 1.2;
@@ -135,15 +139,15 @@ body.login_page .modal.login > h4 {
 body.login_page .modal.login > h4::before {
 	content: "";
 	flex: none;
-	width: 42px;
-	height: 42px;
+	width: var(--login-logo-size);
+	height: var(--login-logo-size);
 	background: url('logo.svg') center / contain no-repeat;
 	filter: drop-shadow(0 4px 7px rgba(47, 94, 211, .18));
 }
 
 body.login_page .modal.login .login-title {
 	min-width: 0;
-	font-size: clamp(16px, calc((100cqi - 54px) / var(--login-title-length)), 1em);
+	font-size: clamp(16px, calc((100cqi - var(--login-logo-size) - var(--login-title-gap)) / var(--login-title-length)), 1em);
 	overflow: hidden;
 	white-space: nowrap;
 	text-overflow: ellipsis;
@@ -166,17 +170,17 @@ body.login_page .modal.login .cbi-value {
 }
 
 body.login_page .modal.login .cbi-value + .cbi-value {
-	margin-top: 20px;
+	margin-top: 16px;
 }
 
 body.login_page .modal.login .cbi-value-title {
 	display: block;
 	float: none;
 	width: auto;
-	margin: 0 0 8px;
+	margin: 0 0 6px;
 	padding: 0;
 	color: var(--login-label);
-	font-size: 14px;
+	font-size: 13px;
 	font-weight: 500;
 	text-align: left;
 }
@@ -192,22 +196,22 @@ body.login_page .modal.login input {
 	display: block;
 	width: 100%;
 	min-width: 0;
-	height: 48px;
+	height: var(--login-control-height);
 	margin: 0;
-	padding: 0 14px 0 44px;
+	padding: 0 12px 0 38px;
 	border: 1px solid var(--login-border);
-	border-radius: 11px;
+	border-radius: 9px;
 	background: var(--login-input);
 	color: var(--login-input-text, var(--login-text));
 	caret-color: var(--login-input-text, var(--login-accent));
-	font-size: 16px;
+	font-size: var(--login-control-font-size);
 	line-height: 1.4;
 	box-shadow: none;
 	transition: border-color .16s, box-shadow .16s, background-color .16s;
 }
 
 body.login_page .modal.login #luci_password {
-	padding-right: 46px;
+	padding-right: var(--login-control-height);
 }
 
 body.login_page .modal.login input:hover {
@@ -239,9 +243,9 @@ body.login_page .modal.login input::-ms-reveal {
 body.login_page .modal.login .login_field_icon {
 	position: absolute;
 	top: 50%;
-	left: 15px;
-	width: 19px;
-	height: 19px;
+	left: 12px;
+	width: 17px;
+	height: 17px;
 	transform: translateY(-50%);
 	background: var(--login-icon);
 	-webkit-mask: var(--login-icon-image) center / contain no-repeat;
@@ -268,10 +272,10 @@ body.login_page .modal.login > hr {
 body.login_page .login-password-toggle {
 	position: absolute;
 	top: 50%;
-	right: 3px;
+	right: 2px;
 	transform: translateY(-50%);
-	width: 42px;
-	height: 42px;
+	width: calc(var(--login-control-height) - 4px);
+	height: calc(var(--login-control-height) - 4px);
 	margin: 0;
 	padding: 0;
 	display: grid;
@@ -287,8 +291,8 @@ body.login_page .login-password-toggle {
 body.login_page .login-password-toggle::before {
 	--eye-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
 	content: "";
-	width: 19px;
-	height: 19px;
+	width: 17px;
+	height: 17px;
 	background: currentColor;
 	-webkit-mask: var(--eye-icon) center / contain no-repeat;
 	mask: var(--eye-icon) center / contain no-repeat;
@@ -302,7 +306,7 @@ body.login_page #luci_password[type="text"] ~ .login-password-toggle {
 body.login_page #luci_password[type="text"] ~ .login-password-toggle::after {
 	content: "";
 	position: absolute;
-	width: 23px;
+	width: 20px;
 	height: 1.5px;
 	border-radius: 2px;
 	background: currentColor;
@@ -313,15 +317,15 @@ body.login_page #modal_overlay > .modal.login > button.important {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 9px;
-	min-height: 48px;
-	margin: 26px 0 0;
-	padding: 12px 16px;
+	gap: 8px;
+	min-height: var(--login-control-height);
+	margin: 22px 0 0;
+	padding: 8px 16px;
 	border: 0;
-	border-radius: 11px;
+	border-radius: 9px;
 	background: var(--login-button, linear-gradient(105deg, #296ce0, #485bd8));
 	color: var(--login-button-text, #fff);
-	font-size: 16px !important;
+	font-size: var(--login-control-font-size) !important;
 	font-weight: 600;
 	line-height: 1.4;
 	text-shadow: none;
@@ -331,8 +335,8 @@ body.login_page #modal_overlay > .modal.login > button.important {
 body.login_page .modal.login > button.important::after {
 	--arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6'/%3E%3C/svg%3E");
 	content: "";
-	width: 18px;
-	height: 18px;
+	width: 16px;
+	height: 16px;
 	background: currentColor;
 	-webkit-mask: var(--arrow-icon) center / contain no-repeat;
 	mask: var(--arrow-icon) center / contain no-repeat;
@@ -383,8 +387,13 @@ body.login_page .modal.login > .alert-message {
 }
 
 @media (min-width: 768px) {
+	body.login_page {
+		--login-control-height: 40px;
+		--login-control-font-size: 14px;
+	}
+
 	body.login_page #modal_overlay > .modal.login > :is(.cbi-map, .alert-message, button.important) {
-		width: min(100%, 360px);
+		width: min(100%, 320px);
 		margin-inline: auto;
 	}
 }
@@ -395,17 +404,13 @@ body.login_page .modal.login > .alert-message {
 	}
 
 	body.login_page #modal_overlay > .modal.login {
-		padding: 28px clamp(18px, 6vw, 28px);
-		border-radius: 18px;
+		padding: 24px clamp(18px, 6vw, 28px);
+		border-radius: 16px;
 	}
 
 	body.login_page .modal.login > h4 {
-		margin-bottom: 24px;
-		font-size: 24px;
-	}
-
-	body.login_page .modal.login > h4::before {
-		width: 38px;
-		height: 38px;
+		--login-logo-size: 32px;
+		margin-bottom: 18px;
+		font-size: 20px;
 	}
 }

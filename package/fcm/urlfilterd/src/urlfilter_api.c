@@ -45,7 +45,7 @@ static struct json_object *default_rule(int id)
     for (i = 0; i < 7; i++) json_object_array_add(days, json_object_new_int(i));
     json_object_object_add(time, "weekdays", days);
     urlfilter_set_string(time, "start_time", "00:00");
-    urlfilter_set_string(time, "end_time", "00:00");
+    urlfilter_set_string(time, "end_time", "23:59");
     json_object_array_add(times, time);
     json_object_object_add(rule, "time_rules", times);
     return rule;

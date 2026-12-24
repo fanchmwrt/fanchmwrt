@@ -30,7 +30,7 @@ int urlfilter_rule_active(struct json_object *rule)
         int end = urlfilter_time(json_object_get_string(urlfilter_get(item, "end_time")));
         unsigned int mask = 0;
         for (j = 0; j < json_object_array_length(days); j++) mask |= 1U << json_object_get_int(json_object_array_get_idx(days, j));
-        if (start == end && (mask & (1U << now.tm_wday))) return 1;
+        if ((start == end || (start == 0 && end == 1439)) && (mask & (1U << now.tm_wday))) return 1;
         if (start < end && (mask & (1U << now.tm_wday)) && minute >= start && minute < end) return 1;
         if (start > end && (((mask & (1U << now.tm_wday)) && minute >= start) ||
                            ((mask & (1U << ((now.tm_wday + 6) % 7))) && minute < end))) return 1;

@@ -8,6 +8,7 @@
 #include <strings.h>
 #include <ctype.h>
 #include <dirent.h>
+#include <errno.h>
 #include <libubox/uloop.h>
 #include <libubox/utils.h>
 #include <libubus.h>
@@ -857,6 +858,11 @@ static int parse_feature_cfg(struct json_object *class_list) {
     return 0;
 }
 
+static int feature_is_factory(void)
+{
+    return access(FWX_FEATURE_BACKUP_PATH, F_OK) < 0 && errno == ENOENT;
+}
+
 static int handle_get_class_list(struct ubus_context *ctx, struct ubus_object *obj,
                                  struct ubus_request_data *req, const char *method,
                                  struct blob_attr *msg) {
@@ -869,6 +875,7 @@ static int handle_get_class_list(struct ubus_context *ctx, struct ubus_object *o
     }
 
     json_object_object_add(response, "class_list", class_list);
+    json_object_object_add(response, "is_factory", json_object_new_int(feature_is_factory()));
 
     struct blob_buf b = {};
     blob_buf_init(&b, 0);
@@ -3545,6 +3552,7 @@ struct json_object *fwx_api_class_list(struct json_object *req_obj) {
     
     struct json_object *response = json_object_new_object();
     json_object_object_add(response, "class_list", class_list);
+    json_object_object_add(response, "is_factory", json_object_new_int(feature_is_factory()));
     
     return fwx_gen_api_response_data(API_CODE_SUCCESS, response);
 }
@@ -3621,6 +3629,7 @@ static struct json_object *build_feature_info_object(void)
     }
 
     json_object_object_add(data_obj, "loaded", json_object_new_int(loaded));
+    json_object_object_add(data_obj, "is_factory", json_object_new_int(loaded && feature_is_factory()));
     json_object_object_add(data_obj, "version", json_object_new_string(version));
     json_object_object_add(data_obj, "type", json_object_new_int(feature_type));
     json_object_object_add(data_obj, "free", json_object_new_int(feature_free));
@@ -5704,10 +5713,14 @@ static int set_dashboard_init_status(int init_status) {
 
 static struct json_object *get_dashboard_system_status(void) {
     struct json_object *system_status = json_object_new_object();
+    size_t feature_len = 0;
+    int feature_loaded = fwx_feature_get_data(&feature_len) && feature_len > 0;
     char buf[256] = {0};
     char result[128] = {0};
 	int hour;
-    
+
+    json_object_object_add(system_status, "feature_is_factory",
+                           json_object_new_int(feature_loaded && feature_is_factory()));
 
     char *model = get_model();
     json_object_object_add(system_status, "model", json_object_new_string(model));
