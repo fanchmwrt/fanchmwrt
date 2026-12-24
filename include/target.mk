@@ -64,6 +64,9 @@ DEFAULT_PACKAGES.router:=\
 	luci \
 	luci-theme-fanchmwrt \
 	luci-app-fwx-appfilter \
+	luci-app-fwx-qos \
+	luci-app-fwx-topology \
+	luci-app-fwx-urlfilter \
 	luci-app-fwx-dashboard \
 	luci-app-fwx-feature \
 	luci-app-fwx-macfilter \
